@@ -1,0 +1,61 @@
+{
+ "name": "fb-comment-private-dm",
+ "nodes": [
+  {
+   "id": "1",
+   "name": "Meta comment webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "fbcomment-dm",
+    "responseMode": "onReceived"
+   }
+  },
+  {
+   "id": "2",
+   "name": "Private reply",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "=https://graph.facebook.com/v21.0/PAGE_ID/messages",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\"recipient\":{\"comment_id\":\"{{$json.body.entry[0].changes[0].value.comment_id}}\"},\"message\":{\"text\":\"أهلاً بيك! اكتب اسمك ورقمك ونكلمك.\"}}",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Authorization",
+       "value": "Bearer PAGE_ACCESS_TOKEN"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Meta comment webhook": {
+   "main": [
+    [
+     {
+      "node": "Private reply",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {}
+}

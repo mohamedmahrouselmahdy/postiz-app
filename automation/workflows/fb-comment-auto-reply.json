@@ -1,0 +1,61 @@
+{
+ "name": "fb-comment-auto-reply",
+ "nodes": [
+  {
+   "id": "1",
+   "name": "Meta comment webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "fbcomment",
+    "responseMode": "onReceived"
+   }
+  },
+  {
+   "id": "2",
+   "name": "Reply to comment",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "=https://graph.facebook.com/v21.0/{{$json.body.entry[0].changes[0].value.comment_id}}/comments",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\"message\":\"شكراً لتعليقك! بعتنالك التفاصيل في الرسائل الخاصة.\"}",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Authorization",
+       "value": "Bearer PAGE_ACCESS_TOKEN"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Meta comment webhook": {
+   "main": [
+    [
+     {
+      "node": "Reply to comment",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {}
+}

@@ -1,0 +1,61 @@
+{
+ "name": "schedule-post-via-postiz",
+ "nodes": [
+  {
+   "id": "1",
+   "name": "Request",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "schedulepost",
+    "responseMode": "onReceived"
+   }
+  },
+  {
+   "id": "2",
+   "name": "Postiz create post",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://POSTIZ_HOST/api/public/v1/posts",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\"type\":\"schedule\",\"date\":\"{{$json.body.date}}\",\"shortLink\":false,\"tags\":[],\"posts\":[{\"integration\":{\"id\":\"{{$json.body.integration_id}}\"},\"value\":[{\"content\":\"{{$json.body.text}}\",\"image\":[]}],\"settings\":{\"__type\":\"facebook\"}}]}",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Authorization",
+       "value": "POSTIZ_API_KEY"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Request": {
+   "main": [
+    [
+     {
+      "node": "Postiz create post",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {}
+}

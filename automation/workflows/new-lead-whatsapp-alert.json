@@ -1,0 +1,61 @@
+{
+ "name": "new-lead-whatsapp-alert",
+ "nodes": [
+  {
+   "id": "1",
+   "name": "Chatwoot new conversation",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "newconv",
+    "responseMode": "onReceived"
+   }
+  },
+  {
+   "id": "2",
+   "name": "WhatsApp Cloud API template",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://graph.facebook.com/v21.0/PHONE_NUMBER_ID/messages",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\"messaging_product\":\"whatsapp\",\"to\":\"OWNER_NUMBER\",\"type\":\"template\",\"template\":{\"name\":\"new_lead_alert\",\"language\":{\"code\":\"ar\"}}}",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Authorization",
+       "value": "Bearer WHATSAPP_TOKEN"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Chatwoot new conversation": {
+   "main": [
+    [
+     {
+      "node": "WhatsApp Cloud API template",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {}
+}
