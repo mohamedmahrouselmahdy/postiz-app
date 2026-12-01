@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>جروبات فيسبوك - بست سوشيال</title>
+<style>body{font-family:system-ui,Tahoma,sans-serif;margin:0;padding:14px;background:#0b1220;color:#fff}textarea,input{width:100%;box-sizing:border-box;padding:10px;margin:6px 0;border-radius:8px;border:0;font-size:16px}
+button,a.btn{display:inline-block;padding:10px 14px;margin:4px;border:0;border-radius:8px;background:#0b5cff;color:#fff;text-decoration:none;font-size:16px}
+.g{background:#16213a;border-radius:12px;padding:12px;margin:10px 0}.done{opacity:.55}small{color:#9fb0d0}</style></head><body>
+<h2>جروبات فيسبوك (نشر يدوي بمساعدة)</h2>
+<p><small>التطبيق يجهز المنشور ويفتح الجروب وأنت تنشر بإيدك. مفيش نشر تلقائي (فيسبوك بيمنعه).</small></p>
+<textarea id="post" rows="6" placeholder="اكتب نص المنشور هنا"></textarea>
+<button onclick="copyPost()">نسخ المنشور</button>
+<h3>إضافة جروب</h3><input id="gn" placeholder="اسم الجروب"><input id="gu" placeholder="رابط الجروب https://facebook.com/groups/..." dir="ltr">
+<button onclick="addG()">إضافة</button><button onclick="resetDay()">يوم جديد (تصفير العلامات)</button>
+<div id="list"></div>
+<script>
+const K='bs_groups',P='bs_post';let G=JSON.parse(localStorage.getItem(K)||'[]');post.value=localStorage.getItem(P)||'';
+post.oninput=()=>localStorage.setItem(P,post.value);
+function save(){localStorage.setItem(K,JSON.stringify(G));render()}
+function addG(){if(!gn.value||!gu.value)return;G.push({n:gn.value,u:gu.value,d:null});gn.value=gu.value='';save()}
+async function copyPost(){try{await navigator.clipboard.writeText(post.value);alert('تم النسخ')}catch(e){post.select();document.execCommand('copy')}}
+function openG(i){copyPost();window.open(G[i].u,'_blank')}
+function mark(i){G[i].d=G[i].d?null:new Date().toLocaleString('ar-EG');save()}
+function del(i){G.splice(i,1);save()}
+function resetDay(){G.forEach(g=>g.d=null);save()}
+function render(){list.innerHTML=G.map((g,i)=>`<div class="g ${g.d?'done':''}"><b>${g.n.replace(/</g,'&lt;')}</b> ${g.d?'<small>✔ '+g.d+'</small>':''}<br>
+<button onclick="openG(${i})">انسخ وافتح الجروب</button><button onclick="mark(${i})">${g.d?'إلغاء العلامة':'تم النشر'}</button><button onclick="del(${i})">حذف</button></div>`).join('')+`<p><small>تم النشر في ${G.filter(g=>g.d).length} من ${G.length}</small></p>`}
+render();
+</script></body></html>
