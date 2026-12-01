@@ -1,0 +1,15 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: always
+    ports: ['5678:5678']
+    environment:
+      N8N_HOST: auto.tbtech-eg.com
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://auto.tbtech-eg.com/
+      GENERIC_TIMEZONE: Africa/Cairo
+      TZ: Africa/Cairo
+      N8N_DEFAULT_LOCALE: ar
+    volumes: [n8n_data:/home/node/.n8n]
+volumes:
+  n8n_data:

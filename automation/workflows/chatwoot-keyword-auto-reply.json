@@ -1,0 +1,110 @@
+{
+ "name": "chatwoot-keyword-auto-reply",
+ "nodes": [
+  {
+   "id": "1",
+   "name": "Chatwoot webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "chatwoot",
+    "responseMode": "onReceived"
+   }
+  },
+  {
+   "id": "2",
+   "name": "Is price question",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": false,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{$json.body.message_type}}",
+       "rightValue": "incoming",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      },
+      {
+       "leftValue": "={{$json.body.content}}",
+       "rightValue": "سعر",
+       "operator": {
+        "type": "string",
+        "operation": "contains"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "3",
+   "name": "Reply",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4,
+   "position": [
+    520,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "=https://INBOX_HOST/api/v1/accounts/{{$json.body.account.id}}/conversations/{{$json.body.conversation.id}}/messages",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "api_access_token",
+       "value": "CHATWOOT_TOKEN"
+      }
+     ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={\"content\":\"أهلاً بيك في ذا بست تكنولوجي. هنبعتلك الأسعار حالاً، اكتب لنا اسمك ورقمك.\"}"
+   }
+  }
+ ],
+ "connections": {
+  "Chatwoot webhook": {
+   "main": [
+    [
+     {
+      "node": "Is price question",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is price question": {
+   "main": [
+    [
+     {
+      "node": "Reply",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    []
+   ]
+  }
+ },
+ "active": false,
+ "settings": {}
+}

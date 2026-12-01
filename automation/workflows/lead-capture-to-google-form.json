@@ -1,0 +1,63 @@
+{
+ "name": "lead-capture-to-google-form",
+ "nodes": [
+  {
+   "id": "1",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "lead",
+    "responseMode": "onReceived"
+   }
+  },
+  {
+   "id": "2",
+   "name": "Send to Google Form",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://docs.google.com/forms/d/e/FORM_ID/formResponse",
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "entry.NAME_FIELD",
+       "value": "={{$json.body.name}}"
+      },
+      {
+       "name": "entry.PHONE_FIELD",
+       "value": "={{$json.body.phone}}"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Send to Google Form",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {}
+}
