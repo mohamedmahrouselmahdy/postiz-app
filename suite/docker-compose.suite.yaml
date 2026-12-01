@@ -1,0 +1,27 @@
+# Entry point + automation. Run next to the Postiz compose (docker-compose.bestsocial.yaml)
+# and a Chatwoot compose, all on one shared docker network named "bestsocial".
+services:
+  landing:
+    image: nginx:alpine
+    restart: always
+    ports: ['80:80']
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [bestsocial]
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: always
+    environment:
+      N8N_PATH: /auto/
+      N8N_PROTOCOL: https
+      GENERIC_TIMEZONE: Africa/Cairo
+      N8N_DEFAULT_LOCALE: ar
+    volumes: [n8n_data:/home/node/.n8n]
+    networks: [bestsocial]
+volumes:
+  n8n_data:
+networks:
+  bestsocial:
+    name: bestsocial
+    external: false
