@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ديمو بست سوشيال</title>
+<style>*{box-sizing:border-box}body{font-family:"Segoe UI",Tahoma,sans-serif;margin:0;padding:16px;min-height:100vh;background:radial-gradient(circle at 20% 0,#1b3a8a 0,#0b1220 55%);color:#fff}
+.w{background:#f59e0b;color:#000;border-radius:8px;text-align:center;font-size:12px;padding:4px;margin-bottom:10px}.g{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:12px;margin:10px 0}
+textarea,input,select{width:100%;padding:11px;margin:5px 0;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:16px}option{color:#000}
+button{padding:11px 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;font-size:15px;margin:4px 0}.s{font-size:13px;color:#b7c3e0}.ok{color:#4ade80}
+.m{padding:8px 12px;border-radius:14px;margin:5px 0;max-width:85%}.u{background:rgba(255,255,255,.14)}.b{background:#7c3aed;margin-right:auto}</style></head><body>
+<div class="w">ديمو محاكاة بحسابات تجريبية، لا ينشر على أي حساب حقيقي ولا يرسل رسائل حقيقية</div>
+<h2>بست سوشيال: ديمو</h2>
+<div class="g"><b>1) مسودة ← جدولة</b><textarea id="t" rows="3" placeholder="نص المنشور (تجريبي)"></textarea>
+<select id="p"><option>فيسبوك (تجريبي)</option><option>إنستجرام (تجريبي)</option><option>يوتيوب (تجريبي)</option><option>تيك توك (تجريبي، خاص)</option></select>
+<input id="d" type="datetime-local"><button id="sv">حفظ كمسودة</button> <button id="sc">جدولة</button> <button id="run">تنفيذ الآن (محاكاة)</button><div id="L"></div></div>
+<div class="g"><b>2) رسالة تجريبية ← رد تلقائي</b><input id="mi" placeholder="اكتب رسالة عميل تجريبية، مثلاً: سعر الكاميرات كام؟"><button id="snd">إرسال</button><div id="C"></div>
+<div class="s">القواعد: "سعر" ← رد الأسعار، "عنوان" ← العنوان، "مواعيد" ← 9-4 السبت-الخميس</div></div>
+<script>
+const $=i=>document.getElementById(i);let posts=JSON.parse(localStorage.getItem('dp')||'[]');
+function draw(){$('L').innerHTML=posts.map((p,i)=>`<div class="s">#${i+1} ${p.pl} — <b>${p.st}</b>${p.d?' — '+p.d:''}${p.r?' <span class="ok">'+p.r+'</span>':''}</div>`).join('');localStorage.setItem('dp',JSON.stringify(posts))}
+function add(st){if(!$('t').value)return;posts.push({t:$('t').value,pl:$('p').value,st,d:$('d').value});draw()}
+$('sv').onclick=()=>add('مسودة');$('sc').onclick=()=>{if(!$('d').value){alert('اختر موعد');return}add('مجدول')};
+$('run').onclick=()=>{posts.forEach(p=>{if(p.st=='مجدول'){p.st='تم (محاكاة)';p.r=p.pl.includes('تيك توك')?'النتيجة: خاص فقط':'النتيجة: تم النشر'}});draw()};
+const R=[['سعر','أهلاً بيك في ذا بست تكنولوجي. هنبعتلك الأسعار حالاً، اكتب اسمك ورقمك.'],['عنوان','عنواننا: (يُضاف لاحقاً).'],['مواعيد','مواعيدنا من السبت للخميس 9 صباحاً حتى 4 عصراً.']];
+$('snd').onclick=()=>{const v=$('mi').value;if(!v)return;let r=R.find(x=>v.includes(x[0]));$('C').innerHTML+=`<div class="m u">${v.replace(/</g,'&lt;')}</div><div class="m b">${r?r[1]:'تم استلام رسالتك وهيرد عليك فريقنا قريباً.'}</div>`;$('mi').value=''}
+draw();
+</script></body></html>
